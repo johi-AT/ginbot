@@ -1,6 +1,6 @@
 #include <Arduino.h>
 
-enum enum_state { READY, SERVING };
+enum enum_state { READY, SERVING, COOLDOWN };
 
 typedef struct {
   const byte pin;

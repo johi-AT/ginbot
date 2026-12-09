@@ -95,9 +95,15 @@ void loop() {
     }
     
     if (all_zero == true) {
-      state = READY;
+      state = COOLDOWN;
       Serial.println("READY");
     }
+    break;
+  case COOLDOWN:
+    // button held down: stay in COOLDOWN until released
+    if (digitalRead(PIN_BUTTON) == HIGH) return;
+    // button was released, go to READY
+    state = READY;
     break;
   }
 }
